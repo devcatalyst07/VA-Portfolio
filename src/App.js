@@ -1,28 +1,54 @@
-import { BrowserRouter as Router } from 'react-router-dom';
-import { Container } from 'react-bootstrap';
-import { Route, Routes } from 'react-router-dom';
-import './App.css';
-import AppNavbar from './components/AppNavbar';
-import Home from './pages/Home';
-import About from './pages/About';
-import Qualification from './pages/Qualifications';
-import Message from './pages/Message';
+import { useEffect, useState } from 'react';
+import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
+import './styles.css';
+import Nav from './components/Nav';
+import Hero from './components/Hero';
+import About from './components/About';
+import Experience from './components/Experience';
+import Skills from './components/Skills';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+import { useTheme } from './hooks';
 
-function App() {
+const MIN_LOADER_MS = 1400;
 
-	return (
-		<Router>
-			<Container fluid>
-				<AppNavbar />
-			<Routes>
-				<Route path="/" element={<Home />} />
-				<Route path="/about" element={<About />} />
-				<Route path="/qualifications" element={<Qualification/>} />
-				<Route path="/message" element={<Message />} />
-			</Routes>
-			</Container>
-		</Router>
-	)
+export default function App() {
+  const [theme, toggleTheme] = useTheme();
+  const [ready, setReady] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
+
+  // Hold the loader until the page has loaded and a short minimum has passed, then fade it out.
+  useEffect(() => {
+    const started = performance.now();
+    const finish = () => {
+      const wait = Math.max(0, MIN_LOADER_MS - (performance.now() - started));
+      setTimeout(() => {
+        const boot = document.getElementById('boot');
+        if (boot) {
+          boot.classList.add('is-done');
+          setTimeout(() => boot.remove(), 700);
+        }
+        setReady(true);
+      }, wait);
+    };
+    if (document.readyState === 'complete') finish();
+    else window.addEventListener('load', finish, { once: true });
+    return () => window.removeEventListener('load', finish);
+  }, []);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <motion.div className="progress" style={{ scaleX: progress }} aria-hidden="true" />
+      <Nav theme={theme} onToggleTheme={toggleTheme} />
+      <main>
+        <Hero ready={ready} />
+        <About />
+        <Experience />
+        <Skills />
+        <Contact />
+      </main>
+      <Footer />
+    </MotionConfig>
+  );
 }
-
-export default App; 

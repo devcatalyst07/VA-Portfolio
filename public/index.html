@@ -3,74 +3,65 @@
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
-
-    <!-- CSS Link -->
-    <link rel="stylesheet" href="./index.css">
-    <link rel="stylesheet" href="../App.css">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap" rel="stylesheet">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Black+Ops+One&family=Dancing+Script&family=Great+Vibes&family=Pacifico&family=Roboto+Slab:wght@600&display=swap" rel="stylesheet">
-
-    <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&display=swap" rel="stylesheet">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Black+Ops+One&family=Dancing+Script&family=Great+Vibes&family=Pacifico&family=Roboto+Slab:wght@600&display=swap" rel="stylesheet">
-
-
-
-    <!-- Bootstrap Link -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l" crossorigin="anonymous"/>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B1120" />
+    <meta name="description" content="Roque Jerico (RJ) Turingan — Senior Full Stack Web Developer and Tech Lead building web platforms with Next.js, Node.js, TypeScript and AWS." />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <title>DevCatalyst | RJ Turingan</title>
-  </head>
-  <body>
-    <!-- LOADER -->
-    <section class="loader">
-        <div class="spinner"></div>
-        <div class="loader-text"></div>
-     </section>
-     <!-- END OF LOADER -->
-
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-
-    <footer class="nav-top fixed-bottom">
-      <label class="switch-container float-right">
-        <input id="toggleDark" type="checkbox">
-        <span class="slider"></span> </label>
-      </footer>
+    <title>RJ Turingan | Senior Full Stack Web Developer</title>
 
     <script>
-      window.addEventListener('DOMContentLoaded', function() {
-        // Show the loader for 5 seconds
-        var loader = document.querySelector('.loader');
-        setTimeout(function() {
-          loader.style.display = 'none';
-        }, 5000);
-      });
-
-      const darkToggleBtn = document.querySelector('#toggleDark');
-      const body = document.body;
-
-      darkToggleBtn.addEventListener('click', function() {
-        body.classList.toggle('dark');
-      });
-
+      // Apply the saved or system theme before first paint to avoid a flash.
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('rj-theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      })();
     </script>
-    
+
+    <style>
+      /* Loader lives in the HTML so it shows before the JS bundle arrives. Everything is centred on one axis. */
+      .boot {
+        position: fixed; inset: 0; z-index: 9999;
+        display: flex; align-items: center; justify-content: center;
+        background: #FFFFFF;
+        transition: opacity .5s ease, visibility .5s ease;
+      }
+      [data-theme='dark'] .boot { background: #0B1120; }
+      .boot.is-done { opacity: 0; visibility: hidden; }
+      .boot__stack { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+      .boot__ring { position: relative; width: 88px; height: 88px; display: grid; place-items: center; }
+      .boot__ring svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: boot-spin 1.1s linear infinite; }
+      .boot__ring circle { fill: none; stroke-width: 3; }
+      .boot__track { stroke: rgba(100,116,139,.2); }
+      .boot__arc { stroke: #2563EB; stroke-linecap: round; stroke-dasharray: 60 200; }
+      [data-theme='dark'] .boot__arc { stroke: #60A5FA; }
+      .boot__logo { width: 44px; height: auto; display: block; }
+      [data-theme='dark'] .boot__logo { filter: invert(1); }
+      .boot__bar { width: 120px; height: 3px; border-radius: 3px; background: rgba(100,116,139,.2); overflow: hidden; }
+      .boot__bar i { display: block; height: 100%; width: 40%; border-radius: 3px; background: #2563EB; animation: boot-bar 1.2s ease-in-out infinite; }
+      [data-theme='dark'] .boot__bar i { background: #60A5FA; }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @keyframes boot-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) { .boot__ring svg, .boot__bar i { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="boot" id="boot" role="status" aria-label="Loading">
+      <div class="boot__stack">
+        <div class="boot__ring">
+          <svg viewBox="0 0 88 88" aria-hidden="true">
+            <circle class="boot__track" cx="44" cy="44" r="40" />
+            <circle class="boot__arc" cx="44" cy="44" r="40" />
+          </svg>
+          <img class="boot__logo" src="%PUBLIC_URL%/favicon.png" alt="" />
+        </div>
+        <div class="boot__bar" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+    <noscript>You need to enable JavaScript to view this site.</noscript>
+    <div id="root"></div>
   </body>
 </html>
