@@ -86,7 +86,7 @@ export default function Contact() {
         </SectionHead>
 
         <div className="contact">
-          <motion.form className="form" onSubmit={submit} {...reveal}>
+          <motion.form className="form spot" onSubmit={submit} {...reveal}>
             <div className="form__row">
               <Field label="First name" name="firstName" value={form.firstName} onChange={set} required disabled={busy} autoComplete="given-name" />
               <Field label="Last name" name="lastName" value={form.lastName} onChange={set} required disabled={busy} autoComplete="family-name" />

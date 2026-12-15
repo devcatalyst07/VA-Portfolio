@@ -18,7 +18,7 @@ const icons = [
 function SkillCard({ s, i }) {
   return (
     <motion.article
-      className="skill"
+      className="skill spot"
       initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-8% 0px' }}

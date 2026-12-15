@@ -8,6 +8,7 @@ import Experience from './components/Experience';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import Console from './components/Console';
 import { useTheme } from './hooks';
 
 const MIN_LOADER_MS = 1400;
@@ -37,12 +38,26 @@ export default function App() {
     return () => window.removeEventListener('load', finish);
   }, []);
 
+  // Cursor-following spotlight on any element with the .spot class.
+  useEffect(() => {
+    const onMove = (e) => {
+      const el = e.target.closest && e.target.closest('.spot');
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => window.removeEventListener('pointermove', onMove);
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <motion.div className="progress" style={{ scaleX: progress }} aria-hidden="true" />
       <Nav theme={theme} onToggleTheme={toggleTheme} />
       <main>
-        <Hero ready={ready} />
+        <Hero ready={ready} theme={theme} />
+        <Console />
         <About />
         <Experience />
         <Skills />

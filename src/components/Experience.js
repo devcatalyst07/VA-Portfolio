@@ -38,7 +38,7 @@ function Company({ c }) {
 
   return (
     <motion.article
-      className={`company ${current ? 'company--current' : ''}`}
+      className={`company spot ${current ? 'company--current' : ''}`}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-8% 0px' }}
@@ -114,7 +114,7 @@ export default function Experience() {
             {education.map((e, i) => (
               <motion.div
                 key={e.detail}
-                className="edu__card"
+                className="edu__card spot"
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
