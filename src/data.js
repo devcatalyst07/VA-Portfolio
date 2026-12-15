@@ -192,7 +192,6 @@ export const industries = [
 
 export const socials = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/roque-jerico-turingan/' },
-  { label: 'GitHub', href: 'https://github.com/devcatalyst07' },
   { label: 'Instagram', href: 'https://www.instagram.com/rjonclick.js/' },
   { label: 'Facebook', href: 'https://www.facebook.com/rjturingan.py/' },
 ];
